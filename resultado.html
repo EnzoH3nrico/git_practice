@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+<h1>Lista de Usuários</h1>
+
+<button onclick="carregarUsuarios()">Buscar usuários</button>
+
+<ul id="listaUsuarios"></ul>
+
+<script>
+
+async function carregarUsuarios() {
+
+    // Endpoint que retorna a LISTA de usuários/personagens
+    const resposta = await fetch("http://localhost:8080/personagem");
+    const usuarios = await resposta.json();
+
+    const lista = document.getElementById("listaUsuarios");
+    lista.innerHTML = "";
+
+    console.log(usuarios);
+    console.log(typeof usuarios);
+
+    usuarios.forEach(usuario => {
+
+        const item = document.createElement("li");
+
+        item.innerHTML =
+            "Nome: " + usuario.usuario +
+            " | Senha: " + usuario.senha;
+
+        const img = document.createElement("img");
+
+        // URL correta para buscar imagem por id
+        img.src = "http://localhost:8080/personagem/" + usuario.id + "/imagem";
+        img.width = 200;
+
+        item.appendChild(document.createElement("br"));
+        item.appendChild(img);
+
+        lista.appendChild(item);
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
